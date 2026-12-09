@@ -36,17 +36,21 @@ export const Route = createFileRoute('/(app)')({
     }
   },
   errorComponent: ({ error }) => {
+    const routeError = error instanceof Error ? error : undefined
+    const message = routeError?.message ?? ''
+    const stack = routeError?.stack
+
     return (
       <Layout>
         <Alert className="mx-auto w-4/5" variant="destructive">
           <AlertCircle className="mr-2! size-8 shrink-0" />
-          <AlertTitle className="text-xl font-semibold">{error.name}</AlertTitle>
+          <AlertTitle className="text-xl font-semibold">{routeError?.name ?? 'Error'}</AlertTitle>
           <AlertDescription>
             <p>
-              {error.message || 'An unexpected error occurred.'}
+              {message || 'An unexpected error occurred.'}
             </p>
-            {error.stack !== undefined && (
-              <pre className="mt-2 text-sm text-wrap text-current/80">{error.stack}</pre>
+            {stack !== undefined && (
+              <pre className="mt-2 text-sm text-wrap text-current/80">{stack}</pre>
             )}
           </AlertDescription>
         </Alert>
