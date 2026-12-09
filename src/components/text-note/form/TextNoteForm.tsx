@@ -102,8 +102,10 @@ export default function TextNoteForm({ reply, repost, onSuccess }: Props) {
     },
   })
 
+  const cannotSubmit = mutation.isPending || (!repost && text.length === 0)
+
   const handleSubmit = async () => {
-    if ((text.length <= 0 && !repost) || mutation.isPending) return
+    if (cannotSubmit) return
     mutation.mutate(text)
   }
 
@@ -131,7 +133,7 @@ export default function TextNoteForm({ reply, repost, onSuccess }: Props) {
           onChange={setContentWarning}
         />
         <Button
-          disabled={(text.length <= 0 && !repost) || mutation.isPending}
+          disabled={cannotSubmit}
           onClick={() => void handleSubmit()}
         >
           Post

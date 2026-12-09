@@ -13,11 +13,7 @@ export default function Timeline({ pubkeys }: Props) {
   const virtualizerRef = useRef<WindowVirtualizerHandle>(null)
   const [isPaused, setIsPaused] = useState(false)
   const [isTop, setIsTop] = useState(() => {
-    if (globalThis.window === undefined) {
-      return true
-    }
-
-    return globalThis.window.scrollY <= 100
+    return globalThis.window === undefined || globalThis.window.scrollY <= 100
   })
 
   const handleScroll = useCallback(() => {
@@ -30,7 +26,7 @@ export default function Timeline({ pubkeys }: Props) {
   // スクロールが上部かつダイアログが開いていないときだけ自動更新
   const items = useNostrEvents<TextNoteEvent>(
     _ => _.textnote(),
-    event => (pubkeys ? pubkeys.includes(event.pubkey) : true),
+    event => !pubkeys || pubkeys.includes(event.pubkey),
     !isPaused && isTop,
   )
 

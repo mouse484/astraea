@@ -15,10 +15,7 @@ export default function InputField({ valueAsNumber, ...properties }: Props) {
   const isNumber = restProps.type === 'number' || valueAsNumber
 
   const handleChange = (value: string) => {
-    if (isNumber) {
-      return Number(value)
-    }
-    return value
+    return isNumber ? Number(value) : value
   }
 
   return (

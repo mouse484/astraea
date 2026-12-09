@@ -28,9 +28,5 @@ export default function NostrEvent<T extends z.infer<z.ZodObject<any>>>({
 
   const { data } = useQuery(option)
 
-  if (!data || !children) {
-    return <></>
-  }
-
-  return children(data)
+  return data && children ? children(data) : <></>
 }

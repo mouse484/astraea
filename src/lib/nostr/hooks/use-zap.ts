@@ -20,10 +20,8 @@ export function useZap(metadata: { lud06?: string | null, lud16?: string | null 
       if (!response.ok) return { isEnabled: false }
       try {
         const lnurlResponse = LnurlPayResponseWithNIP57Schema.parse(await response.json())
-        if (lnurlResponse.allowsNostr === true && typeof lnurlResponse.callback === 'string') {
-          return { isEnabled: true, lnurlResponse }
-        }
-        return { isEnabled: false, lnurlResponse }
+        const isEnabled = lnurlResponse.allowsNostr === true && typeof lnurlResponse.callback === 'string'
+        return { isEnabled, lnurlResponse }
       } catch {
         return { isEnabled: false }
       }
@@ -36,7 +34,7 @@ export function useZap(metadata: { lud06?: string | null, lud16?: string | null 
     mutationFn: async (
       {
         amount,
-        message,
+        message = '',
         pubkey,
         relays,
         targetEventId,
@@ -49,14 +47,14 @@ export function useZap(metadata: { lud06?: string | null, lud16?: string | null 
         targetEventId: string
       }) => {
       const callback = query.data?.lnurlResponse?.callback
-      if (typeof callback !== 'string') throw new Error('No callback URL')
+      if (typeof callback !== 'string') throw new TypeError('No callback URL')
       const url = new URL(callback)
 
       const [relay, ...restRelays] = relays
 
       const signedEvent = await signEvent(ZapRequestEventSchema, {
         kind: 9734,
-        content: message ?? '',
+        content: message,
         tags: [
           ['relays', relay, ...restRelays],
           ['amount', amount],

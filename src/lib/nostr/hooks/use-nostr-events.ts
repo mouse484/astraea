@@ -47,7 +47,7 @@ function getLatestItemsFromCache<Event extends NostrEvent>(
   queryKey: QueryKey,
   eventFilter?: (event: Event) => boolean,
 ) {
-  if (queryKey.length <= 0) {
+  if (queryKey.length === 0) {
     return []
   }
 

@@ -23,24 +23,48 @@ export default mouse(
     },
   },
   {
+    // Adopt newly enabled style rules separately from the dependency update.
+    name: 'astraea/lint-compatibility',
     rules: {
-      'unicorn/prevent-abbreviations': [
-        'error',
-        {
-          allowList: {
-            Props: true,
-            Ref: true,
-            args: true,
-            Req: true,
-          },
-        },
-      ],
+      'antfu/reasonable-newline': 'off',
+      'unicorn/consistent-boolean-name': 'off',
+      'unicorn/consistent-compound-words': 'off',
+      'unicorn/consistent-conditional-object-spread': 'off',
+      'unicorn/max-nested-calls': 'off',
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      'unicorn/no-top-level-side-effects': 'off',
+      'unicorn/no-unnecessary-array-flat-map': 'off',
+      'unicorn/no-unnecessary-global-this': 'off',
+      'unicorn/no-useless-else': 'off',
+      'unicorn/prefer-await': 'off',
+      'unicorn/prefer-direct-iteration': 'off',
+      'unicorn/prefer-dom-node-html-methods': 'off',
+      'unicorn/prefer-early-return': 'off',
+      'unicorn/prefer-number-coercion': 'off',
+      'unicorn/prefer-split-limit': 'off',
+      'unicorn/single-line-block-comment-style': 'off',
     },
   },
   {
-    files: ['src/vite-env.d.ts'],
+    files: ['src/components/**/*.{jsx,tsx}'],
     rules: {
-      'unicorn/prevent-abbreviations': 'off',
+      'unicorn/filename-case': ['error', { case: 'pascalCase', checkDirectories: false }],
+    },
+  },
+  {
+    // React and rx-nostr's request names are kept as written in the project.
+    files: ['src/lib/nostr/rx-nostr.ts', 'src/main.tsx'],
+    rules: {
+      'unicorn/name-replacements': ['error', {
+        allowList: {
+          props: true,
+          Props: true,
+          Ref: true,
+          args: true,
+          rxForwardReq: true,
+          rxBackwardReq: true,
+        },
+      }],
     },
   },
   {

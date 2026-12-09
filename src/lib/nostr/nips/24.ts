@@ -26,9 +26,11 @@ export const MetadataExtraFieldsSchema = z.object({
   /**
    * @deprecated use `display_name` instead
    */
+  // eslint-disable-next-line ts/no-deprecated -- Parse legacy NIP-24 metadata.
   displayName: z.string().trim().optional(),
   /**
    * @deprecated use `name` instead
    */
+  // eslint-disable-next-line ts/no-deprecated -- Parse legacy NIP-24 metadata.
   username: z.string().trim().optional(),
 })

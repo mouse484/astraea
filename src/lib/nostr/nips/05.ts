@@ -22,11 +22,7 @@ export const MetadataWithKind05Schema = z.object({
           || NIP05_WITHOUT_DOMAIN.test(value)
         )
 
-        if (!isValidNip05) {
-          return ''
-        }
-
-        return value
+        return isValidNip05 ? value : ''
       },
       encode: value => value,
     },
