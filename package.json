@@ -67,7 +67,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
     "eslint-plugin-zod": "5.4.0",
-    "knip": "6.43.0",
+    "knip": "6.54.0",
     "lefthook": "2.2.2",
     "rollup-plugin-visualizer": "7.1.3",
     "semantic-release": "25.0.9",
