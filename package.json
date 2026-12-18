@@ -47,7 +47,7 @@
   "devDependencies": {
     "@babel/core": "8.1.7",
     "@eslint-react/eslint-plugin": "5.30.9",
-    "@mouse_484/eslint-config": "5.11.47",
+    "@mouse_484/eslint-config": "5.11.48",
     "@rolldown/plugin-babel": "0.3.2",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/eslint-plugin-query": "5.105.0",
