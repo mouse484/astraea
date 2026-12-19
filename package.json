@@ -45,7 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@babel/core": "8.1.7",
+    "@babel/core": "8.1.8",
     "@eslint-react/eslint-plugin": "5.30.9",
     "@mouse_484/eslint-config": "5.11.48",
     "@rolldown/plugin-babel": "0.3.2",
