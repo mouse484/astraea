@@ -52,7 +52,7 @@
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/eslint-plugin-query": "5.108.7",
     "@tanstack/eslint-plugin-router": "1.163.0",
-    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-form-devtools": "0.2.35",
     "@tanstack/react-query-devtools": "5.108.7",
     "@tanstack/react-router-devtools": "1.167.5",
